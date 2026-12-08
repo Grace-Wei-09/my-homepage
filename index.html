@@ -269,6 +269,78 @@
     .value a { color: var(--accent-ink); }
     .value a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+    .email-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .email-list a {
+      font-size: .9375rem;
+      line-height: 1.45;
+    }
+    .email-list .alt {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .email-list .alt:hover { color: var(--accent-ink); }
+
+    /* ---------- Education ---------- */
+    .edu {
+      display: grid;
+      grid-template-columns: 186px minmax(0, 1fr) auto;
+      gap: 28px;
+      align-items: center;
+      padding: 24px 26px 26px;
+    }
+    .edu-term {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .edu-years {
+      font-size: 1.1875rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .edu-role {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .edu-institution {
+      font-size: 1.1875rem;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -.012em;
+      color: var(--ink);
+    }
+    .edu-department {
+      margin-top: 3px;
+      font-size: .9375rem;
+      line-height: 1.5;
+      color: var(--body);
+    }
+    .edu-meta {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-size: .875rem;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .edu-meta a {
+      color: var(--accent-ink);
+      font-weight: 500;
+    }
+    .edu-meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
     /* ---------- Research ---------- */
     .grid-focus {
       display: grid;
@@ -323,6 +395,13 @@
       font-weight: 500;
     }
     .site-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .foot-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .foot-sep { opacity: .55; }
 
     /* ---------- Responsive ---------- */
     @media (max-width: 760px) {
@@ -350,6 +429,24 @@
       .lede { font-size: 1rem; }
       .mini { padding: 18px 20px 20px; }
       .focus { padding: 18px 20px 20px; }
+      .edu {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 20px 20px 22px;
+      }
+      .edu-term {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 10px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .edu-institution { font-size: 1.0625rem; }
+      .edu-meta {
+        align-items: flex-start;
+        text-align: left;
+        padding-top: 2px;
+      }
       main { gap: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -367,6 +464,7 @@
       <a class="wordmark" href="#top">Mengjun Wei</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="#profile">Profile</a>
+        <a href="#education">Education</a>
         <a href="#research">Research</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -383,7 +481,7 @@
             processing, human&ndash;computer interaction, and linguistics.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="mailto:524978652@qq.com">
+            <a class="btn btn-primary" href="mailto:Mengjun.Wei@geely.com">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="14" rx="2.5"/>
                 <path d="m4 7.5 8 5.5 8-5.5"/>
@@ -416,15 +514,39 @@
           </div>
           <div class="card mini">
             <span class="label">Email</span>
-            <span class="value"><a href="mailto:524978652@qq.com">524978652@qq.com</a></span>
+            <div class="value email-list">
+              <a href="mailto:Mengjun.Wei@geely.com">Mengjun.Wei@geely.com</a>
+              <a class="alt" href="mailto:524978652@qq.com">524978652@qq.com</a>
+            </div>
           </div>
         </div>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="education-title">
+        <div class="section-head">
+          <h2 id="education-title">Education</h2>
+          <span class="section-note">02</span>
+        </div>
+        <article class="card edu">
+          <div class="edu-term">
+            <span class="edu-years">2023 &mdash; 2026</span>
+            <span class="edu-role">PhD Student</span>
+          </div>
+          <div class="edu-detail">
+            <h3 class="edu-institution">Beijing Language and Culture University</h3>
+            <p class="edu-department">College of International Chinese Studies</p>
+          </div>
+          <p class="edu-meta">
+            <span>Beijing, China</span>
+            <a href="https://www.blcu.edu.cn" target="_blank" rel="noopener">blcu.edu.cn</a>
+          </p>
+        </article>
       </section>
 
       <section class="section" id="research" aria-labelledby="research-title">
         <div class="section-head">
           <h2 id="research-title">Research interests</h2>
-          <span class="section-note">02</span>
+          <span class="section-note">03</span>
         </div>
         <div class="grid-focus">
           <article class="card mini focus">
@@ -445,7 +567,11 @@
 
     <footer class="site-foot" id="contact">
       <span>&copy; <span id="year">2026</span> Mengjun Wei</span>
-      <a href="mailto:524978652@qq.com">524978652@qq.com</a>
+      <div class="foot-links">
+        <a href="mailto:Mengjun.Wei@geely.com">Mengjun.Wei@geely.com</a>
+        <span class="foot-sep" aria-hidden="true">&middot;</span>
+        <a href="mailto:524978652@qq.com">524978652@qq.com</a>
+      </div>
     </footer>
   </div>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
